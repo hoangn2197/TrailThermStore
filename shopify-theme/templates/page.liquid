@@ -1,0 +1,75 @@
+{% comment %}
+  Default Page Template
+{% endcomment %}
+
+<div class="min-h-screen bg-slate-50">
+  <!-- Hero Section -->
+  <section class="bg-gradient-to-br from-forest to-deep-blue text-white py-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h1 class="text-4xl md:text-5xl font-bold mb-4">{{ page.title }}</h1>
+      {% if page.summary != blank %}
+        <p class="text-xl text-gray-200">{{ page.summary }}</p>
+      {% endif %}
+    </div>
+  </section>
+
+  <!-- Page Content -->
+  <section class="py-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      {% if page.content != blank %}
+        <div class="bg-white rounded-xl shadow-lg p-8">
+          <div class="prose prose-lg max-w-none">
+            {{ page.content }}
+          </div>
+        </div>
+      {% else %}
+        <div class="bg-white rounded-xl shadow-lg p-8 text-center">
+          <div class="text-gray-400 mb-4">
+            <svg class="h-16 w-16 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+            </svg>
+          </div>
+          <h2 class="text-2xl font-bold text-forest mb-4">Nội dung đang được cập nhật</h2>
+          <p class="text-gray-600 mb-8">Trang này đang trong quá trình phát triển. Vui lòng quay lại sau.</p>
+          <a href="{{ routes.root_url }}" 
+             class="inline-block bg-adventure-orange text-white px-6 py-3 rounded-full font-semibold hover:bg-adventure-orange transition-colors">
+            Về trang chủ
+          </a>
+        </div>
+      {% endif %}
+    </div>
+  </section>
+
+  <!-- Related Content -->
+  {% unless template contains 'contact' or template contains 'about' %}
+    <section class="bg-white py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h3 class="text-2xl font-bold text-forest mb-4">Có thể bạn quan tâm</h3>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8">
+          <a href="{{ routes.collections_all_url }}" 
+             class="bg-slate-50 rounded-xl p-6 text-center hover:shadow-lg transition-shadow">
+            <div class="text-4xl text-adventure-orange mb-4">🛍️</div>
+            <h4 class="font-semibold text-forest mb-2">Sản phẩm</h4>
+            <p class="text-gray-600">Khám phá bộ sưu tập TrailTherm</p>
+          </a>
+          
+          <a href="{{ pages['about'].url | default: '/pages/about' }}" 
+             class="bg-slate-50 rounded-xl p-6 text-center hover:shadow-lg transition-shadow">
+            <div class="text-4xl text-adventure-orange mb-4">🌟</div>
+            <h4 class="font-semibold text-forest mb-2">Về chúng tôi</h4>
+            <p class="text-gray-600">Tìm hiểu câu chuyện TrailTherm</p>
+          </a>
+          
+          <a href="{{ pages['contact'].url | default: '/pages/contact' }}" 
+             class="bg-slate-50 rounded-xl p-6 text-center hover:shadow-lg transition-shadow">
+            <div class="text-4xl text-adventure-orange mb-4">📞</div>
+            <h4 class="font-semibold text-forest mb-2">Liên hệ</h4>
+            <p class="text-gray-600">Hỗ trợ và tư vấn</p>
+          </a>
+        </div>
+      </div>
+    </section>
+  {% endunless %}
+</div>

@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { type Product } from "@shared/schema";
 import { Link } from "wouter";
-import { useCart } from "@/lib/cart";
+import { useCart } from "@/lib/cart-simple";
 
 interface ProductCardProps {
   product: Product;

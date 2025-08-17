@@ -1,11 +1,11 @@
 [
   {
     "name": "theme_info",
-    "theme_name": "TrailTherm",
-    "theme_version": "1.0.0",
+    "theme_name": "TrailTherm Enhanced",
+    "theme_version": "2.0.0",
     "theme_author": "TrailTherm Team",
-    "theme_documentation_url": "",
-    "theme_support_url": ""
+    "theme_documentation_url": "https://trailtherm.com/",
+    "theme_support_url": "https://trailtherm.com/contact"
   },
   {
     "name": "Colors",

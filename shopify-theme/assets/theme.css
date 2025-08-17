@@ -1,0 +1,20 @@
+/* TrailTherm Theme Custom CSS */
+
+:root {
+  --forest: hsl(210, 25%, 15%);
+  --deep-blue: hsl(221, 83%, 38%);
+  --earth-brown: hsl(30, 78%, 28%);
+  --adventure-orange: hsl(19, 91%, 48%);
+}
+
+/* Additional responsive fixes */
+@media (max-width: 768px) {
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  
+  #cart-drawer .w-96 {
+    width: 100% !important;
+  }
+}

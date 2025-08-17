@@ -5,7 +5,7 @@
 <!-- Hero Section -->
 <section class="relative bg-gradient-to-br from-forest to-deep-blue text-white overflow-hidden">
   <div class="absolute inset-0 bg-black bg-opacity-40"></div>
-  <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1920&h=1080')"></div>
+  <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('{{ 'hero-mountain.jpg' | asset_url }}'), url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=1080')"></div>
   
   <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32">
     <div class="text-center">
@@ -95,33 +95,61 @@
     </div>
     
     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
-      {% for product in collections.featured.products limit: 6 %}
+      {% assign featured_products = collections.featured.products | default: collections.all.products %}
+      {% for product in featured_products limit: 6 %}
         <div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 group">
           <div class="relative overflow-hidden rounded-t-lg">
-            <img src="{{ product.featured_image | img_url: '400x400' }}" 
-                 alt="{{ product.title }}"
-                 class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300">
-            {% if product.variants.first.option1 %}
-              <span class="absolute top-3 left-3 bg-orange-500 text-white px-2 py-1 rounded-full text-xs font-semibold">
+            {% if product.featured_image %}
+              <img src="{{ product.featured_image | img_url: '400x400' }}" 
+                   alt="{{ product.title }}"
+                   class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
+                   loading="lazy">
+            {% else %}
+              <div class="w-full h-64 bg-gray-200 flex items-center justify-center">
+                <svg class="h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                </svg>
+              </div>
+            {% endif %}
+            {% if product.variants.first.option1 and product.variants.first.option1 != 'Default Title' %}
+              <span class="absolute top-3 left-3 bg-adventure-orange text-white px-2 py-1 rounded-full text-xs font-semibold">
                 {{ product.variants.first.option1 }}
+              </span>
+            {% endif %}
+            {% if product.compare_at_price > product.price %}
+              <span class="absolute top-3 right-3 bg-red-500 text-white px-2 py-1 rounded-full text-xs font-semibold">
+                Sale
               </span>
             {% endif %}
           </div>
           <div class="p-6">
             <h3 class="text-xl font-semibold text-forest mb-2 group-hover:text-deep-blue transition-colors">
-              {{ product.title }}
+              <a href="{{ product.url }}">{{ product.title }}</a>
             </h3>
-            <p class="text-gray-600 mb-4 text-sm">
-              {{ product.description | truncate: 100 }}
+            <p class="text-gray-600 mb-4 text-sm line-clamp-2">
+              {{ product.description | strip_html | truncate: 100 }}
             </p>
             <div class="flex items-center justify-between">
-              <span class="text-2xl font-bold text-adventure-orange">
-                {{ product.price | money }}
-              </span>
-              <button onclick="addToCart('{{ product.variants.first.id }}', 1)" 
-                      class="bg-forest text-white px-4 py-2 rounded-full font-medium hover:bg-opacity-90 transition-colors">
-                Thêm vào giỏ
-              </button>
+              <div class="text-left">
+                {% if product.compare_at_price > product.price %}
+                  <span class="text-sm text-gray-500 line-through">
+                    {{ product.compare_at_price | money }}
+                  </span>
+                {% endif %}
+                <span class="text-xl font-bold text-adventure-orange block">
+                  {{ product.price | money }}
+                </span>
+              </div>
+              {% if product.available %}
+                <button onclick="addToCart('{{ product.variants.first.id }}', 1)" 
+                        class="bg-forest text-white px-4 py-2 rounded-full font-medium hover:bg-opacity-90 transition-colors">
+                  Thêm vào giỏ
+                </button>
+              {% else %}
+                <span class="bg-gray-400 text-white px-4 py-2 rounded-full font-medium cursor-not-allowed">
+                  Hết hàng
+                </span>
+              {% endif %}
             </div>
           </div>
         </div>

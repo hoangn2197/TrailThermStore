@@ -1,0 +1,129 @@
+{% comment %}
+  Cart Template
+{% endcomment %}
+
+{% if request.headers['X-Requested-With'] == 'XMLHttpRequest' and request.view == 'drawer' %}
+  {% render 'cart-drawer' %}
+{% else %}
+<div class="min-h-screen bg-slate-50 py-12">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h1 class="text-3xl font-bold text-forest mb-8">Giỏ hàng của bạn</h1>
+    
+    {% if cart.item_count > 0 %}
+      <div class="bg-white rounded-lg shadow-lg p-6">
+        {% for item in cart.items %}
+          <div class="flex items-center space-x-4 py-6 border-b last:border-b-0">
+            <img src="{{ item.image | img_url: '100x100' }}" 
+                 alt="{{ item.title }}" 
+                 class="w-20 h-20 object-cover rounded-lg">
+            
+            <div class="flex-1">
+              <h3 class="font-semibold text-forest">{{ item.product.title }}</h3>
+              {% if item.variant.title != 'Default Title' %}
+                <p class="text-sm text-gray-500">{{ item.variant.title }}</p>
+              {% endif %}
+              <p class="text-lg font-bold text-adventure-orange">{{ item.final_price | money }}</p>
+            </div>
+            
+            <div class="flex items-center space-x-3">
+              <button onclick="updateQuantity({{ forloop.index }}, {{ item.quantity | minus: 1 }})" 
+                      class="w-10 h-10 flex items-center justify-center border border-gray-300 rounded-full hover:bg-gray-100">
+                −
+              </button>
+              <span class="w-12 text-center font-medium">{{ item.quantity }}</span>
+              <button onclick="updateQuantity({{ forloop.index }}, {{ item.quantity | plus: 1 }})" 
+                      class="w-10 h-10 flex items-center justify-center border border-gray-300 rounded-full hover:bg-gray-100">
+                +
+              </button>
+            </div>
+            
+            <button onclick="removeItem({{ forloop.index }})" 
+                    class="text-red-500 hover:text-red-700 p-2">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+              </svg>
+            </button>
+          </div>
+        {% endfor %}
+        
+        <div class="mt-8 text-right">
+          <div class="text-2xl font-bold text-forest mb-4">
+            Tổng cộng: <span class="text-adventure-orange">{{ cart.total_price | money }}</span>
+          </div>
+          <div class="space-x-4">
+            <a href="{{ routes.collections_all_url }}" 
+               class="inline-block bg-gray-500 text-white px-6 py-3 rounded-full font-semibold hover:bg-gray-600 transition-colors">
+              Tiếp tục mua sắm
+            </a>
+            <a href="/checkout" 
+               class="inline-block bg-adventure-orange text-white px-8 py-3 rounded-full font-semibold hover:bg-adventure-orange transition-colors">
+              Thanh toán
+            </a>
+          </div>
+        </div>
+      </div>
+    {% else %}
+      <div class="text-center py-16">
+        <svg class="h-24 w-24 mx-auto text-gray-300 mb-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-1.5 6M7 13l-1.5 6m9.5-6v6a2 2 0 01-2 2H9a2 2 0 01-2-2v-6m8 0V9a2 2 0 00-2-2H9a2 2 0 00-2-2v6"/>
+        </svg>
+        <h2 class="text-2xl font-bold text-forest mb-4">Giỏ hàng của bạn đang trống</h2>
+        <p class="text-gray-600 mb-8">Hãy khám phá các sản phẩm tuyệt vời của chúng tôi!</p>
+        <a href="{{ routes.collections_all_url }}" 
+           class="inline-block bg-adventure-orange text-white px-8 py-3 rounded-full font-semibold hover:bg-adventure-orange transition-colors">
+          Bắt đầu mua sắm
+        </a>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+<script>
+  function updateQuantity(line, quantity) {
+    if (quantity <= 0) {
+      removeItem(line);
+      return;
+    }
+    
+    fetch('/cart/change.js', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        line: line,
+        quantity: quantity
+      })
+    })
+    .then(response => response.json())
+    .then(cart => {
+      location.reload();
+    })
+    .catch(error => {
+      console.error('Error:', error);
+      alert('Có lỗi xảy ra. Vui lòng thử lại.');
+    });
+  }
+  
+  function removeItem(line) {
+    fetch('/cart/change.js', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        line: line,
+        quantity: 0
+      })
+    })
+    .then(response => response.json())
+    .then(cart => {
+      location.reload();
+    })
+    .catch(error => {
+      console.error('Error:', error);
+      alert('Có lỗi xảy ra. Vui lòng thử lại.');
+    });
+  }
+</script>
+{% endif %}

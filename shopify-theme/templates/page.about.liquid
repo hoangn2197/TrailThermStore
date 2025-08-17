@@ -1,0 +1,109 @@
+{% comment %}
+  About Page Template - Giới thiệu TrailTherm
+{% endcomment %}
+
+<div class="min-h-screen bg-slate-50">
+  <!-- Hero Section -->
+  <section class="relative bg-gradient-to-br from-forest to-deep-blue text-white py-20">
+    <div class="absolute inset-0 bg-black bg-opacity-40"></div>
+    <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h1 class="text-4xl md:text-5xl font-bold mb-6">{{ page.title | default: 'Về TrailTherm' }}</h1>
+      <p class="text-xl text-gray-200 max-w-2xl mx-auto">
+        Câu chuyện về hành trình tạo ra những sản phẩm giữ nhiệt tốt nhất cho người yêu phiêu lưu
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <section class="py-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      {% if page.content != blank %}
+        <div class="prose prose-lg max-w-none mb-12">
+          {{ page.content }}
+        </div>
+      {% else %}
+        <!-- Default About Content -->
+        <div class="space-y-12">
+          <div class="text-center">
+            <h2 class="text-3xl font-bold text-forest mb-6">Sứ mệnh của chúng tôi</h2>
+            <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+              TrailTherm được sinh ra từ niềm đam mê phiêu lưu và khát khao tạo ra những sản phẩm 
+              giữ nhiệt hoàn hảo cho mọi hành trình. Chúng tôi tin rằng mỗi cuộc phiêu lưu đều xứng đáng 
+              có một người bạn đồng hành đáng tin cậy.
+            </p>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+              <h3 class="text-2xl font-semibold text-forest mb-4">Chất lượng hàng đầu</h3>
+              <p class="text-gray-600 mb-6">
+                Mỗi sản phẩm TrailTherm được chế tạo với công nghệ cách nhiệt tiên tiến, 
+                đảm bảo đồ uống của bạn luôn ở nhiệt độ hoàn hảo trong suốt hành trình.
+              </p>
+              <ul class="space-y-3">
+                <li class="flex items-center">
+                  <svg class="h-5 w-5 text-adventure-orange mr-3" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                  </svg>
+                  Giữ nóng 12 giờ, lạnh 24 giờ
+                </li>
+                <li class="flex items-center">
+                  <svg class="h-5 w-5 text-adventure-orange mr-3" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                  </svg>
+                  Chất liệu thép không gỉ cao cấp
+                </li>
+                <li class="flex items-center">
+                  <svg class="h-5 w-5 text-adventure-orange mr-3" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                  </svg>
+                  Thiết kế chống rơi vỡ
+                </li>
+              </ul>
+            </div>
+            <div class="text-center">
+              <div class="bg-gradient-to-br from-forest to-deep-blue rounded-xl p-8 text-white">
+                <h4 class="text-xl font-semibold mb-4">Cam kết chất lượng</h4>
+                <div class="text-3xl font-bold text-adventure-orange mb-2">100%</div>
+                <p class="text-gray-200">Hài lòng hoặc hoàn tiền</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl shadow-lg p-8">
+            <h3 class="text-2xl font-semibold text-forest mb-6 text-center">Giá trị cốt lõi</h3>
+            <div class="grid md:grid-cols-3 gap-8">
+              <div class="text-center">
+                <div class="text-4xl text-deep-blue mb-4">🌱</div>
+                <h4 class="font-semibold text-forest mb-2">Bền vững</h4>
+                <p class="text-gray-600">Cam kết bảo vệ môi trường qua từng sản phẩm</p>
+              </div>
+              <div class="text-center">
+                <div class="text-4xl text-deep-blue mb-4">⛰️</div>
+                <h4 class="font-semibold text-forest mb-2">Phiêu lưu</h4>
+                <p class="text-gray-600">Đồng hành cùng mọi hành trình khám phá</p>
+              </div>
+              <div class="text-center">
+                <div class="text-4xl text-deep-blue mb-4">🔥</div>
+                <h4 class="font-semibold text-forest mb-2">Chất lượng</h4>
+                <p class="text-gray-600">Không bao giờ thỏa hiệp về tiêu chuẩn</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="bg-forest text-white py-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h3 class="text-2xl font-bold mb-4">Sẵn sàng cho cuộc phiêu lưu tiếp theo?</h3>
+      <p class="text-gray-300 mb-8">Khám phá bộ sưu tập TrailTherm và tìm người bạn đồng hành hoàn hảo</p>
+      <a href="{{ routes.collections_all_url }}" 
+         class="inline-block bg-adventure-orange text-white px-8 py-3 rounded-full font-semibold hover:bg-adventure-orange transition-colors">
+        Xem sản phẩm
+      </a>
+    </div>
+  </section>
+</div>

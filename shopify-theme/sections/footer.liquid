@@ -42,8 +42,8 @@
         <ul class="space-y-2">
           <li><a href="{{ routes.root_url }}" class="text-gray-300 hover:text-white transition-colors">Trang chủ</a></li>
           <li><a href="{{ routes.collections_all_url }}" class="text-gray-300 hover:text-white transition-colors">Sản phẩm</a></li>
-          <li><a href="{{ pages['about'].url }}" class="text-gray-300 hover:text-white transition-colors">Giới thiệu</a></li>
-          <li><a href="{{ pages['contact'].url }}" class="text-gray-300 hover:text-white transition-colors">Liên hệ</a></li>
+          <li><a href="/pages/about" class="text-gray-300 hover:text-white transition-colors">Giới thiệu</a></li>
+          <li><a href="/pages/contact" class="text-gray-300 hover:text-white transition-colors">Liên hệ</a></li>
         </ul>
       </div>
 
@@ -51,10 +51,10 @@
       <div>
         <h3 class="text-lg font-semibold mb-4">Hỗ trợ khách hàng</h3>
         <ul class="space-y-2">
-          <li><a href="{{ pages['shipping'].url }}" class="text-gray-300 hover:text-white transition-colors">Vận chuyển</a></li>
-          <li><a href="{{ pages['returns'].url }}" class="text-gray-300 hover:text-white transition-colors">Đổi trả</a></li>
-          <li><a href="{{ pages['size-guide'].url }}" class="text-gray-300 hover:text-white transition-colors">Hướng dẫn chọn size</a></li>
-          <li><a href="{{ pages['faq'].url }}" class="text-gray-300 hover:text-white transition-colors">FAQ</a></li>
+          <li><a href="/pages/shipping" class="text-gray-300 hover:text-white transition-colors">Vận chuyển</a></li>
+          <li><a href="/pages/returns" class="text-gray-300 hover:text-white transition-colors">Đổi trả</a></li>
+          <li><a href="/pages/size-guide" class="text-gray-300 hover:text-white transition-colors">Hướng dẫn chọn size</a></li>
+          <li><a href="/pages/faq" class="text-gray-300 hover:text-white transition-colors">FAQ</a></li>
         </ul>
       </div>
     </div>
@@ -66,9 +66,9 @@
           © {{ 'now' | date: '%Y' }} {{ shop.name }}. Tất cả quyền được bảo lưu.
         </p>
         <div class="flex flex-wrap justify-center md:justify-end gap-6 text-sm">
-          <a href="{{ pages['privacy-policy'].url }}" class="text-gray-300 hover:text-white transition-colors">Chính sách bảo mật</a>
-          <a href="{{ pages['terms-of-service'].url }}" class="text-gray-300 hover:text-white transition-colors">Điều khoản dịch vụ</a>
-          <a href="{{ pages['cookie-policy'].url }}" class="text-gray-300 hover:text-white transition-colors">Chính sách cookie</a>
+          <a href="/pages/privacy-policy" class="text-gray-300 hover:text-white transition-colors">Chính sách bảo mật</a>
+          <a href="/pages/terms-of-service" class="text-gray-300 hover:text-white transition-colors">Điều khoản dịch vụ</a>
+          <a href="/pages/cookie-policy" class="text-gray-300 hover:text-white transition-colors">Chính sách cookie</a>
         </div>
       </div>
     </div>

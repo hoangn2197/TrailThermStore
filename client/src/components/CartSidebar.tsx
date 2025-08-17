@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Minus, Plus, Trash2 } from "lucide-react";
-import { useCart } from "@/lib/cart";
+import { useCart } from "../lib/cart";
 import { useQuery } from "@tanstack/react-query";
 import { type Product } from "@shared/schema";
 

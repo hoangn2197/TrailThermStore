@@ -7,13 +7,52 @@
   
   <meta name="description" content="{{ page_description | default: shop.description | default: shop.name }}">
   
+  <!-- SEO and Open Graph -->
+  <meta property="og:site_name" content="{{ shop.name }}">
+  <meta property="og:url" content="{{ canonical_url }}">
+  <meta property="og:title" content="{{ page_title }}">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="{{ page_description | default: shop.description | default: shop.name }}">
+  {% if page_image %}
+    <meta property="og:image" content="http:{{ page_image | img_url: '1200x630' }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+  {% endif %}
+  
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ page_title }}">
+  <meta name="twitter:description" content="{{ page_description | default: shop.description | default: shop.name }}">
+  
+  <!-- Mobile optimization -->
+  <meta name="theme-color" content="hsl(210, 25%, 15%)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  
   {{ content_for_header }}
   
-  <!-- Tailwind CSS -->
+  <!-- Tailwind CSS with proper config -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'forest': 'hsl(210, 25%, 15%)',
+            'deep-blue': 'hsl(221, 83%, 38%)',
+            'earth-brown': 'hsl(30, 78%, 28%)',
+            'adventure-orange': 'hsl(19, 91%, 48%)'
+          }
+        }
+      }
+    }
+  </script>
   
   <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Preconnect for performance -->
+  <link rel="preconnect" href="https://cdn.shopify.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   
   <!-- Custom CSS -->
   <style>
@@ -35,6 +74,15 @@
     .text-adventure-orange { color: var(--adventure-orange); }
     .bg-adventure-orange { background-color: var(--adventure-orange); }
     .hover\:bg-adventure-orange:hover { background-color: hsl(19, 85%, 42%); }
+    
+    /* Fix for mobile viewport issues */
+    @media (max-width: 768px) {
+      .container { padding-left: 1rem; padding-right: 1rem; }
+    }
+    
+    /* Ensure proper loading */
+    .loading-hidden { opacity: 0; transition: opacity 0.3s ease; }
+    .loading-visible { opacity: 1; }
   </style>
 </head>
 <body class="bg-slate-50">
@@ -73,13 +121,21 @@
           }]
         })
       })
-      .then(response => response.json())
+      .then(response => {
+        if (!response.ok) {
+          throw new Error('Network response was not ok');
+        }
+        return response.json();
+      })
       .then(data => {
+        console.log('Added to cart:', data);
         updateCartCount();
+        updateCartDrawer();
         toggleCart();
       })
       .catch(error => {
-        console.error('Error:', error);
+        console.error('Error adding to cart:', error);
+        alert('Có lỗi xảy ra khi thêm sản phẩm vào giỏ hàng. Vui lòng thử lại.');
       });
     }
     
@@ -90,13 +146,58 @@
           const cartCount = document.getElementById('cart-count');
           if (cartCount) {
             cartCount.textContent = cart.item_count;
-            cartCount.style.display = cart.item_count > 0 ? 'block' : 'none';
+            if (cart.item_count > 0) {
+              cartCount.classList.remove('hidden');
+              cartCount.style.display = 'flex';
+            } else {
+              cartCount.classList.add('hidden');
+              cartCount.style.display = 'none';
+            }
           }
+        })
+        .catch(error => {
+          console.error('Error updating cart count:', error);
         });
     }
     
-    // Initialize cart count on page load
-    document.addEventListener('DOMContentLoaded', updateCartCount);
+    function updateCartDrawer() {
+      fetch('/cart?view=drawer')
+        .then(response => response.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const doc = parser.parseFromString(html, 'text/html');
+          const newCartItems = doc.getElementById('cart-items');
+          const currentCartItems = document.getElementById('cart-items');
+          if (newCartItems && currentCartItems) {
+            currentCartItems.innerHTML = newCartItems.innerHTML;
+          }
+        })
+        .catch(error => {
+          console.error('Error updating cart drawer:', error);
+        });
+    }
+    
+    // Initialize on page load
+    document.addEventListener('DOMContentLoaded', function() {
+      updateCartCount();
+      document.body.classList.add('loading-visible');
+      
+      // Handle mobile responsiveness
+      function handleResize() {
+        const cartDrawer = document.getElementById('cart-drawer');
+        const drawerContent = cartDrawer?.querySelector('.w-96');
+        if (window.innerWidth < 768 && drawerContent) {
+          drawerContent.classList.remove('w-96');
+          drawerContent.classList.add('w-full');
+        } else if (drawerContent) {
+          drawerContent.classList.remove('w-full');
+          drawerContent.classList.add('w-96');
+        }
+      }
+      
+      window.addEventListener('resize', handleResize);
+      handleResize(); // Initial call
+    });
   </script>
 </body>
 </html>

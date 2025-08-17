@@ -129,15 +129,19 @@
   }
   
   function updateCartDrawer() {
-    fetch(window.location.pathname + '?section_id=cart-drawer')
+    fetch('/cart?view=drawer')
       .then(response => response.text())
       .then(html => {
         const parser = new DOMParser();
         const doc = parser.parseFromString(html, 'text/html');
         const newCartItems = doc.getElementById('cart-items');
-        if (newCartItems) {
-          document.getElementById('cart-items').innerHTML = newCartItems.innerHTML;
+        const currentCartItems = document.getElementById('cart-items');
+        if (newCartItems && currentCartItems) {
+          currentCartItems.innerHTML = newCartItems.innerHTML;
         }
+      })
+      .catch(error => {
+        console.error('Error updating cart drawer:', error);
       });
   }
 </script>

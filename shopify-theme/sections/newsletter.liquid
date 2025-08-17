@@ -1,0 +1,83 @@
+{% comment %}
+  Newsletter Signup Section
+{% endcomment %}
+
+<section class="py-16 bg-forest text-white">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <h2 class="text-3xl md:text-4xl font-bold mb-4">
+      {{ section.settings.title | default: "Tham gia cộng đồng phiêu lưu" }}
+    </h2>
+    <p class="text-gray-200 text-lg mb-8">
+      {{ section.settings.description | default: "Nhận quyền truy cập độc quyền vào các sản phẩm mới, mẹo phiêu lưu và giảm giá đặc biệt" }}
+    </p>
+    
+    <form action="{{ routes.root_url }}contact#contact_form" method="post" accept-charset="UTF-8" class="max-w-md mx-auto" id="newsletter-form">
+      <input type="hidden" name="form_type" value="customer">
+      <input type="hidden" name="utf8" value="✓">
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      
+      <div class="flex gap-3">
+        <input 
+          type="email" 
+          name="contact[email]"
+          placeholder="Nhập email của bạn" 
+          class="flex-1 px-4 py-3 rounded-full text-gray-900 focus:outline-none focus:ring-2 focus:ring-orange-500" 
+          required 
+        />
+        <button 
+          type="submit" 
+          class="bg-adventure-orange hover:bg-adventure-orange px-6 py-3 rounded-full font-semibold text-white transition-colors"
+        >
+          Đăng ký
+        </button>
+      </div>
+    </form>
+    
+    <div class="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-8 mt-8 text-sm text-gray-300">
+      <div class="flex items-center">
+        <svg class="h-4 w-4 mr-2" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+        </svg>
+        <span>Giảm giá độc quyền</span>
+      </div>
+      <div class="flex items-center">
+        <svg class="h-4 w-4 mr-2" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M14,6L10.25,11L7,6H14M19,3H5A2,2 0 0,0 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5A2,2 0 0,0 19,3Z"/>
+        </svg>
+        <span>Mẹo phiêu lưu</span>
+      </div>
+      <div class="flex items-center">
+        <svg class="h-4 w-4 mr-2" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z"/>
+        </svg>
+        <span>Truy cập sớm</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Tham gia cộng đồng phiêu lưu"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Nhận quyền truy cập độc quyền vào các sản phẩm mới, mẹo phiêu lưu và giảm giá đặc biệt"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Newsletter",
+      "category": "Promotional"
+    }
+  ]
+}
+{% endschema %}

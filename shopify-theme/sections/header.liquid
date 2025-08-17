@@ -1,0 +1,94 @@
+{% comment %}
+  TrailTherm Header Section
+{% endcomment %}
+
+<header class="bg-white shadow-lg sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-16">
+      <!-- Logo -->
+      <a href="{{ routes.root_url }}" class="flex-shrink-0 flex items-center">
+        <svg class="text-forest text-2xl mr-2 h-8 w-8" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+          <path d="M2 17l10 5 10-5"/>
+          <path d="M2 12l10 5 10-5"/>
+        </svg>
+        <span class="text-2xl font-bold text-forest">{{ shop.name }}</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex space-x-8">
+        <a href="{{ routes.root_url }}" class="font-medium text-gray-700 hover:text-forest transition-colors">
+          Trang chủ
+        </a>
+        <a href="{{ routes.collections_url }}" class="font-medium text-gray-700 hover:text-forest transition-colors">
+          Sản phẩm
+        </a>
+        <a href="{{ pages['about'].url }}" class="font-medium text-gray-700 hover:text-forest transition-colors">
+          Giới thiệu
+        </a>
+        <a href="{{ pages['contact'].url }}" class="font-medium text-gray-700 hover:text-forest transition-colors">
+          Liên hệ
+        </a>
+      </nav>
+
+      <!-- Cart & Mobile Menu -->
+      <div class="flex items-center space-x-4">
+        <!-- Cart Button -->
+        <button onclick="toggleCart()" class="relative p-2 text-gray-700 hover:text-forest">
+          <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-1.5 6M7 13l-1.5 6m9.5-6v6a2 2 0 01-2 2H9a2 2 0 01-2-2v-6m8 0V9a2 2 0 00-2-2H9a2 2 0 00-2-2v6"/>
+          </svg>
+          <span id="cart-count" class="absolute -top-2 -right-2 bg-orange-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center hidden">
+            {{ cart.item_count }}
+          </span>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button class="md:hidden p-2 text-gray-700" onclick="toggleMobileMenu()">
+          <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden py-4 border-t">
+      <div class="flex flex-col space-y-4">
+        <a href="{{ routes.root_url }}" class="block font-medium text-gray-700 hover:text-forest">
+          Trang chủ
+        </a>
+        <a href="{{ routes.collections_url }}" class="block font-medium text-gray-700 hover:text-forest">
+          Sản phẩm
+        </a>
+        <a href="{{ pages['about'].url }}" class="block font-medium text-gray-700 hover:text-forest">
+          Giới thiệu
+        </a>
+        <a href="{{ pages['contact'].url }}" class="block font-medium text-gray-700 hover:text-forest">
+          Liên hệ
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  function toggleMobileMenu() {
+    const menu = document.getElementById('mobile-menu');
+    menu.classList.toggle('hidden');
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "text",
+      "id": "logo_text",
+      "label": "Logo Text",
+      "default": "TrailTherm"
+    }
+  ]
+}
+{% endschema %}

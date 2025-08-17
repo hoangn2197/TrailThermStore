@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ page_title }}{% if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif %}{% if current_page != 1 %} &ndash; Page {{ current_page }}{% endif %}{% unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless %}</title>
+  
+  <meta name="description" content="{{ page_description | default: shop.description | default: shop.name }}">
+  
+  {{ content_for_header }}
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Custom CSS -->
+  <style>
+    :root {
+      --forest: hsl(210, 25%, 15%);
+      --deep-blue: hsl(221, 83%, 38%);
+      --earth-brown: hsl(30, 78%, 28%);
+      --adventure-orange: hsl(19, 91%, 48%);
+    }
+    
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    
+    .text-forest { color: var(--forest); }
+    .bg-forest { background-color: var(--forest); }
+    .text-deep-blue { color: var(--deep-blue); }
+    .bg-deep-blue { background-color: var(--deep-blue); }
+    .text-adventure-orange { color: var(--adventure-orange); }
+    .bg-adventure-orange { background-color: var(--adventure-orange); }
+    .hover\:bg-adventure-orange:hover { background-color: hsl(19, 85%, 42%); }
+  </style>
+</head>
+<body class="bg-slate-50">
+  {% section 'header' %}
+  
+  <main>
+    {{ content_for_layout }}
+  </main>
+  
+  {% section 'footer' %}
+  
+  <!-- Cart Drawer -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-black bg-opacity-50" onclick="toggleCart()"></div>
+    <div class="absolute right-0 top-0 h-full w-96 bg-white shadow-xl">
+      {% render 'cart-drawer' %}
+    </div>
+  </div>
+  
+  <script>
+    function toggleCart() {
+      const drawer = document.getElementById('cart-drawer');
+      drawer.classList.toggle('hidden');
+    }
+    
+    function addToCart(variantId, quantity = 1) {
+      fetch('/cart/add.js', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          items: [{
+            id: variantId,
+            quantity: quantity
+          }]
+        })
+      })
+      .then(response => response.json())
+      .then(data => {
+        updateCartCount();
+        toggleCart();
+      })
+      .catch(error => {
+        console.error('Error:', error);
+      });
+    }
+    
+    function updateCartCount() {
+      fetch('/cart.js')
+        .then(response => response.json())
+        .then(cart => {
+          const cartCount = document.getElementById('cart-count');
+          if (cartCount) {
+            cartCount.textContent = cart.item_count;
+            cartCount.style.display = cart.item_count > 0 ? 'block' : 'none';
+          }
+        });
+    }
+    
+    // Initialize cart count on page load
+    document.addEventListener('DOMContentLoaded', updateCartCount);
+  </script>
+</body>
+</html>

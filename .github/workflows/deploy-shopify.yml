@@ -1,0 +1,70 @@
+name: Deploy to Shopify
+
+on:
+  push:
+    branches: [ main, master ]
+    paths:
+      - 'shopify-theme/**'
+  pull_request:
+    branches: [ main, master ]
+    paths:
+      - 'shopify-theme/**'
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '18'
+
+    - name: Install Shopify CLI
+      run: |
+        npm install -g @shopify/cli @shopify/theme
+        
+    - name: Verify Shopify CLI installation
+      run: shopify version
+
+    - name: Setup Shopify environment
+      env:
+        SHOPIFY_CLI_PARTNERS_TOKEN: ${{ secrets.SHOPIFY_CLI_PARTNERS_TOKEN }}
+        SHOPIFY_STORE: ${{ secrets.SHOPIFY_STORE }}
+      run: |
+        echo "Setting up Shopify store: $SHOPIFY_STORE"
+        
+    - name: Validate theme structure
+      run: |
+        cd shopify-theme
+        shopify theme check --fail-level=error
+        
+    - name: Deploy to Development (on PR)
+      if: github.event_name == 'pull_request'
+      env:
+        SHOPIFY_CLI_PARTNERS_TOKEN: ${{ secrets.SHOPIFY_CLI_PARTNERS_TOKEN }}
+        SHOPIFY_STORE: ${{ secrets.SHOPIFY_STORE }}
+      run: |
+        cd shopify-theme
+        shopify theme push --development --force
+        
+    - name: Deploy to Live Theme (on main branch)
+      if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
+      env:
+        SHOPIFY_CLI_PARTNERS_TOKEN: ${{ secrets.SHOPIFY_CLI_PARTNERS_TOKEN }}
+        SHOPIFY_STORE: ${{ secrets.SHOPIFY_STORE }}
+      run: |
+        cd shopify-theme
+        shopify theme push --live --force
+        
+    - name: Create deployment summary
+      run: |
+        echo "## Deployment Summary" >> $GITHUB_STEP_SUMMARY
+        echo "- **Store**: ${{ secrets.SHOPIFY_STORE }}" >> $GITHUB_STEP_SUMMARY
+        echo "- **Branch**: ${{ github.ref_name }}" >> $GITHUB_STEP_SUMMARY
+        echo "- **Commit**: ${{ github.sha }}" >> $GITHUB_STEP_SUMMARY
+        echo "- **Status**: ✅ Deployed successfully" >> $GITHUB_STEP_SUMMARY

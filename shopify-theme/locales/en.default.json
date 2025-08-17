@@ -1,0 +1,56 @@
+{
+  "general": {
+    "404": {
+      "title": "Page not found",
+      "subtext": "The page you were looking for does not exist"
+    },
+    "breadcrumbs": {
+      "home": "Home"
+    },
+    "meta": {
+      "tags": "Tagged \"{{ tags }}\"",
+      "page": "Page {{ page }}"
+    },
+    "search": {
+      "title": "Search",
+      "placeholder": "Search products...",
+      "submit": "Search",
+      "no_results": "No results found",
+      "results_with_count": "{{ count }} result found",
+      "results_with_count_plural": "{{ count }} results found"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to cart",
+      "sold_out": "Sold out",
+      "unavailable": "Unavailable",
+      "quantity": "Quantity",
+      "price": {
+        "from_text": "From {{ price }}",
+        "regular_price": "Regular price",
+        "sale_price": "Sale price"
+      }
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Shopping cart",
+      "remove": "Remove",
+      "note": "Order special instructions",
+      "subtotal": "Subtotal",
+      "shipping_at_checkout": "Shipping & taxes calculated at checkout",
+      "update": "Update cart",
+      "checkout": "Check out",
+      "empty": "Your cart is currently empty",
+      "continue_shopping": "Continue shopping",
+      "close_cart": "Close cart"
+    }
+  },
+  "collections": {
+    "general": {
+      "view_all": "View all",
+      "no_matches": "Sorry, there are no products in this collection"
+    }
+  }
+}

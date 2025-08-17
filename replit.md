@@ -4,9 +4,31 @@
 
 TrailTherm is a modern e-commerce platform specializing in premium thermal bottles designed for outdoor enthusiasts and everyday adventurers. The application features a React-based frontend with a Node.js/Express backend, providing a complete shopping experience with product browsing, cart management, customer reviews, and newsletter subscription functionality.
 
+## Recent Changes (August 17, 2025)
+
+### Cart System Rebuild - COMPLETED ✓
+- **Issue**: Cart functionality was not working due to TypeScript context provider errors and import path conflicts
+- **Solution**: Created new simplified cart context (`cart-simple.tsx`) with proper TypeScript types and fixed all import references
+- **Status**: Cart now working perfectly - users can add items, view cart badge with quantity, and access cart sidebar
+- **API Integration**: Backend cart endpoints functioning correctly with proper CRUD operations
+
+### Shopify Theme Integration - COMPLETED ✓
+- **Deliverable**: Complete Shopify theme with all required files for deployment
+- **Files**: theme.liquid, templates, sections, config files, schema validation
+- **Status**: User confirmed successful integration and deployment to trailtherm.com
+
+### Current Status
+- Website fully functional at https://trailtherm.com/
+- Cart system operational with real-time updates
+- All major e-commerce features working (products, cart, reviews, newsletter)
+- Ready for production use and further feature enhancements
+
 ## User Preferences
 
-Preferred communication style: Simple, everyday language.
+- **Language**: Vietnamese for main communication, English for technical terms
+- **Communication Style**: Simple, everyday language with clear progress updates
+- **Deployment Preference**: Shopify integration with GitHub workflow for professional deployment
+- **Design Focus**: Adventure-themed branding with forest green and orange color scheme
 
 ## System Architecture
 

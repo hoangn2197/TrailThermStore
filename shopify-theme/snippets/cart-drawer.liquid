@@ -1,0 +1,143 @@
+{% comment %}
+  Cart Drawer Snippet
+{% endcomment %}
+
+<div class="p-6">
+  <div class="flex items-center justify-between mb-6">
+    <h2 class="text-xl font-semibold text-forest">Giỏ hàng</h2>
+    <button onclick="toggleCart()" class="text-gray-500 hover:text-gray-700">
+      <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+      </svg>
+    </button>
+  </div>
+
+  <div id="cart-items">
+    {% if cart.item_count > 0 %}
+      {% for item in cart.items %}
+        <div class="flex items-center space-x-4 py-4 border-b" data-line="{{ forloop.index }}">
+          <img src="{{ item.image | img_url: '80x80' }}" 
+               alt="{{ item.title }}" 
+               class="w-16 h-16 object-cover rounded-lg">
+          
+          <div class="flex-1">
+            <h3 class="font-medium text-forest">{{ item.product.title }}</h3>
+            {% if item.variant.title != 'Default Title' %}
+              <p class="text-sm text-gray-500">{{ item.variant.title }}</p>
+            {% endif %}
+            <p class="text-sm font-semibold text-adventure-orange">{{ item.final_price | money }}</p>
+          </div>
+          
+          <div class="flex items-center space-x-2">
+            <button onclick="updateCartItem({{ forloop.index }}, {{ item.quantity | minus: 1 }})" 
+                    class="w-8 h-8 flex items-center justify-center border rounded-full hover:bg-gray-100">
+              -
+            </button>
+            <span class="w-8 text-center">{{ item.quantity }}</span>
+            <button onclick="updateCartItem({{ forloop.index }}, {{ item.quantity | plus: 1 }})" 
+                    class="w-8 h-8 flex items-center justify-center border rounded-full hover:bg-gray-100">
+              +
+            </button>
+          </div>
+          
+          <button onclick="removeCartItem({{ forloop.index }})" 
+                  class="text-red-500 hover:text-red-700">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+            </svg>
+          </button>
+        </div>
+      {% endfor %}
+
+      <div class="mt-6 space-y-4">
+        <div class="flex justify-between items-center text-lg font-semibold">
+          <span>Tổng cộng:</span>
+          <span class="text-adventure-orange">{{ cart.total_price | money }}</span>
+        </div>
+        
+        <button onclick="window.location.href='/cart'" 
+                class="w-full bg-forest text-white py-3 rounded-full font-semibold hover:bg-opacity-90 transition-colors">
+          Xem giỏ hàng
+        </button>
+        
+        <button onclick="window.location.href='/checkout'" 
+                class="w-full bg-adventure-orange text-white py-3 rounded-full font-semibold hover:bg-adventure-orange transition-colors">
+          Thanh toán
+        </button>
+      </div>
+    {% else %}
+      <div class="text-center py-12">
+        <svg class="h-16 w-16 mx-auto text-gray-300 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-1.5 6M7 13l-1.5 6m9.5-6v6a2 2 0 01-2 2H9a2 2 0 01-2-2v-6m8 0V9a2 2 0 00-2-2H9a2 2 0 00-2-2v6"/>
+        </svg>
+        <p class="text-gray-500 mb-4">Giỏ hàng của bạn đang trống</p>
+        <button onclick="toggleCart(); window.location.href='{{ collections.all.url }}'" 
+                class="bg-adventure-orange text-white px-6 py-2 rounded-full font-medium hover:bg-adventure-orange transition-colors">
+          Tiếp tục mua sắm
+        </button>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+<script>
+  function updateCartItem(line, quantity) {
+    if (quantity <= 0) {
+      removeCartItem(line);
+      return;
+    }
+    
+    fetch('/cart/change.js', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        line: line,
+        quantity: quantity
+      })
+    })
+    .then(response => response.json())
+    .then(cart => {
+      updateCartDrawer();
+      updateCartCount();
+    })
+    .catch(error => {
+      console.error('Error:', error);
+    });
+  }
+  
+  function removeCartItem(line) {
+    fetch('/cart/change.js', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        line: line,
+        quantity: 0
+      })
+    })
+    .then(response => response.json())
+    .then(cart => {
+      updateCartDrawer();
+      updateCartCount();
+    })
+    .catch(error => {
+      console.error('Error:', error);
+    });
+  }
+  
+  function updateCartDrawer() {
+    fetch(window.location.pathname + '?section_id=cart-drawer')
+      .then(response => response.text())
+      .then(html => {
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(html, 'text/html');
+        const newCartItems = doc.getElementById('cart-items');
+        if (newCartItems) {
+          document.getElementById('cart-items').innerHTML = newCartItems.innerHTML;
+        }
+      });
+  }
+</script>

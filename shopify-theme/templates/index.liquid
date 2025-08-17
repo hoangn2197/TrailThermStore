@@ -1,0 +1,140 @@
+{% comment %}
+  TrailTherm Homepage Template
+{% endcomment %}
+
+<!-- Hero Section -->
+<section class="relative bg-gradient-to-br from-forest to-deep-blue text-white overflow-hidden">
+  <div class="absolute inset-0 bg-black bg-opacity-40"></div>
+  <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1920&h=1080')"></div>
+  
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32">
+    <div class="text-center">
+      <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">
+        Thermal Bottles Premium
+      </h1>
+      <p class="text-xl md:text-2xl mb-8 text-gray-200 max-w-3xl mx-auto">
+        Được thiết kế cho cuộc phiêu lưu. Được chế tạo để tồn tại lâu dài. Giữ đồ uống ở nhiệt độ hoàn hảo mọi nơi cuộc sống đưa bạn đến.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="{{ collections.all.url }}" class="inline-block bg-adventure-orange text-white hover:bg-adventure-orange px-8 py-4 rounded-full font-semibold text-lg transition-all transform hover:scale-105">
+          Khám phá sản phẩm
+        </a>
+        <a href="{{ pages['about'].url }}" class="inline-block border-2 border-white text-white hover:bg-white hover:text-forest px-8 py-4 rounded-full font-semibold text-lg transition-all">
+          Tìm hiểu thêm
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-16 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <h2 class="text-3xl md:text-4xl font-bold text-forest mb-4">
+        Tại sao chọn {{ shop.name }}?
+      </h2>
+      <p class="text-gray-600 text-lg max-w-2xl mx-auto">
+        Khám phá điều gì làm cho các bình giữ nhiệt của chúng tôi trở thành người bạn đồng hành hoàn hảo cho mọi cuộc phiêu lưu
+      </p>
+    </div>
+    
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="text-center p-6 rounded-xl hover:shadow-lg transition-shadow">
+        <div class="text-4xl text-deep-blue mb-4 flex justify-center">
+          <svg class="h-12 w-12" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M15 13.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/>
+            <path fill-rule="evenodd" d="M12 1C5.925 1 1 5.925 1 12s4.925 11 11 11 11-4.925 11-11S18.075 1 12 1ZM2.5 12a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0Z"/>
+          </svg>
+        </div>
+        <h3 class="text-xl font-semibold text-forest mb-3">Kiểm soát nhiệt độ</h3>
+        <p class="text-gray-600">
+          Công nghệ cách nhiệt tiên tiến giữ đồ uống nóng trong 12 giờ, lạnh trong 24 giờ.
+        </p>
+      </div>
+
+      <div class="text-center p-6 rounded-xl hover:shadow-lg transition-shadow">
+        <div class="text-4xl text-deep-blue mb-4 flex justify-center">
+          <svg class="h-12 w-12" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <h3 class="text-xl font-semibold text-forest mb-3">Sẵn sàng phiêu lưu</h3>
+        <p class="text-gray-600">
+          Cấu trúc bền bỉ được xây dựng để chịu đựng những điều kiện ngoài trời khắc nghiệt nhất.
+        </p>
+      </div>
+
+      <div class="text-center p-6 rounded-xl hover:shadow-lg transition-shadow">
+        <div class="text-4xl text-deep-blue mb-4 flex justify-center">
+          <svg class="h-12 w-12" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1 0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58s1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41s-.23-1.06-.59-1.42zM5.5 7C4.67 7 4 6.33 4 5.5S4.67 4 5.5 4 7 4.67 7 5.5 6.33 7 5.5 7z"/>
+          </svg>
+        </div>
+        <h3 class="text-xl font-semibold text-forest mb-3">Thân thiện môi trường</h3>
+        <p class="text-gray-600">
+          Được làm từ vật liệu bền vững với cam kết bảo vệ môi trường.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Products Section -->
+<section class="py-16 bg-slate-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-bold text-forest mb-4">
+        Bộ sưu tập nổi bật
+      </h2>
+      <p class="text-gray-600 text-lg">
+        Khám phá các bình giữ nhiệt premium được thiết kế cho những người đam mê hoạt động ngoài trời
+      </p>
+    </div>
+    
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+      {% for product in collections.featured.products limit: 6 %}
+        <div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 group">
+          <div class="relative overflow-hidden rounded-t-lg">
+            <img src="{{ product.featured_image | img_url: '400x400' }}" 
+                 alt="{{ product.title }}"
+                 class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300">
+            {% if product.variants.first.option1 %}
+              <span class="absolute top-3 left-3 bg-orange-500 text-white px-2 py-1 rounded-full text-xs font-semibold">
+                {{ product.variants.first.option1 }}
+              </span>
+            {% endif %}
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-semibold text-forest mb-2 group-hover:text-deep-blue transition-colors">
+              {{ product.title }}
+            </h3>
+            <p class="text-gray-600 mb-4 text-sm">
+              {{ product.description | truncate: 100 }}
+            </p>
+            <div class="flex items-center justify-between">
+              <span class="text-2xl font-bold text-adventure-orange">
+                {{ product.price | money }}
+              </span>
+              <button onclick="addToCart('{{ product.variants.first.id }}', 1)" 
+                      class="bg-forest text-white px-4 py-2 rounded-full font-medium hover:bg-opacity-90 transition-colors">
+                Thêm vào giỏ
+              </button>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="text-center">
+      <a href="{{ collections.all.url }}" class="inline-block bg-adventure-orange text-white px-8 py-3 rounded-full font-semibold text-lg hover:bg-adventure-orange transition-colors">
+        Xem tất cả sản phẩm
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Newsletter Section -->
+{% section 'newsletter' %}

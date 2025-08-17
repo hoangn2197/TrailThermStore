@@ -1,0 +1,287 @@
+{% comment %}
+  Product Detail Template
+{% endcomment %}
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <div class="grid md:grid-cols-2 gap-12">
+    <!-- Product Images -->
+    <div class="space-y-4">
+      <div class="aspect-square rounded-xl overflow-hidden bg-gray-100">
+        <img src="{{ product.featured_image | img_url: '800x800' }}" 
+             alt="{{ product.title }}"
+             class="w-full h-full object-cover">
+      </div>
+      
+      {% if product.images.size > 1 %}
+        <div class="grid grid-cols-4 gap-2">
+          {% for image in product.images limit: 4 %}
+            <div class="aspect-square rounded-lg overflow-hidden bg-gray-100 cursor-pointer hover:opacity-75 transition-opacity">
+              <img src="{{ image | img_url: '200x200' }}" 
+                   alt="{{ product.title }}"
+                   class="w-full h-full object-cover">
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+
+    <!-- Product Info -->
+    <div class="space-y-6">
+      <div>
+        <h1 class="text-3xl md:text-4xl font-bold text-forest mb-4">
+          {{ product.title }}
+        </h1>
+        
+        <div class="flex items-center space-x-4 mb-6">
+          {% if product.compare_at_price > product.price %}
+            <span class="text-2xl text-gray-400 line-through">
+              {{ product.compare_at_price | money }}
+            </span>
+          {% endif %}
+          <span class="text-3xl font-bold text-adventure-orange">
+            {{ product.price | money }}
+          </span>
+          {% if product.compare_at_price > product.price %}
+            <span class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm font-medium">
+              Tiết kiệm {{ product.compare_at_price | minus: product.price | money }}
+            </span>
+          {% endif %}
+        </div>
+
+        {% if product.description != blank %}
+          <div class="text-gray-600 text-lg leading-relaxed">
+            {{ product.description }}
+          </div>
+        {% endif %}
+      </div>
+
+      <!-- Product Form -->
+      <form action="/cart/add" method="post" enctype="multipart/form-data" id="product-form">
+        <!-- Variants -->
+        {% if product.variants.size > 1 %}
+          <div class="space-y-4">
+            {% for option in product.options_with_values %}
+              <div>
+                <label class="block text-sm font-semibold text-forest mb-2">
+                  {{ option.name }}
+                </label>
+                <div class="flex flex-wrap gap-2">
+                  {% for value in option.values %}
+                    <label class="relative">
+                      <input type="radio" 
+                             name="option{{ option.position }}" 
+                             value="{{ value | escape }}"
+                             class="sr-only peer"
+                             {% if forloop.first %}checked{% endif %}>
+                      <div class="border-2 border-gray-200 px-4 py-2 rounded-lg cursor-pointer peer-checked:border-forest peer-checked:bg-forest peer-checked:text-white transition-colors">
+                        {{ value }}
+                      </div>
+                    </label>
+                  {% endfor %}
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        <!-- Quantity -->
+        <div class="flex items-center space-x-4">
+          <label class="text-sm font-semibold text-forest">Số lượng:</label>
+          <div class="flex items-center border rounded-lg">
+            <button type="button" onclick="changeQuantity(-1)" class="px-3 py-2 hover:bg-gray-100">-</button>
+            <input type="number" 
+                   name="quantity" 
+                   value="1" 
+                   min="1" 
+                   class="w-16 text-center py-2 border-0 focus:ring-0"
+                   id="quantity-input">
+            <button type="button" onclick="changeQuantity(1)" class="px-3 py-2 hover:bg-gray-100">+</button>
+          </div>
+        </div>
+
+        <!-- Add to Cart -->
+        <div class="flex flex-col sm:flex-row gap-4">
+          {% if product.available %}
+            <button type="submit" 
+                    class="flex-1 bg-forest text-white py-4 px-6 rounded-full font-semibold text-lg hover:bg-opacity-90 transition-colors">
+              Thêm vào giỏ hàng
+            </button>
+            <button type="button" 
+                    onclick="buyNow()"
+                    class="flex-1 bg-adventure-orange text-white py-4 px-6 rounded-full font-semibold text-lg hover:bg-adventure-orange transition-colors">
+              Mua ngay
+            </button>
+          {% else %}
+            <button disabled 
+                    class="flex-1 bg-gray-300 text-gray-500 py-4 px-6 rounded-full font-semibold text-lg cursor-not-allowed">
+              Hết hàng
+            </button>
+          {% endif %}
+        </div>
+
+        <select name="id" class="hidden" id="variant-select">
+          {% for variant in product.variants %}
+            <option value="{{ variant.id }}" 
+                    {% if forloop.first %}selected{% endif %}
+                    data-price="{{ variant.price }}"
+                    data-available="{{ variant.available }}">
+              {{ variant.title }}
+            </option>
+          {% endfor %}
+        </select>
+      </form>
+
+      <!-- Product Features -->
+      <div class="border-t pt-6">
+        <h3 class="text-lg font-semibold text-forest mb-4">Đặc điểm nổi bật</h3>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="flex items-center space-x-2">
+            <svg class="h-5 w-5 text-deep-blue" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M15 13.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/>
+              <path fill-rule="evenodd" d="M12 1C5.925 1 1 5.925 1 12s4.925 11 11 11 11-4.925 11-11S18.075 1 12 1ZM2.5 12a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0Z"/>
+            </svg>
+            <span class="text-sm text-gray-600">Cách nhiệt 24h</span>
+          </div>
+          <div class="flex items-center space-x-2">
+            <svg class="h-5 w-5 text-deep-blue" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            </svg>
+            <span class="text-sm text-gray-600">Chống rò rỉ</span>
+          </div>
+          <div class="flex items-center space-x-2">
+            <svg class="h-5 w-5 text-deep-blue" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1 0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58s1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41s-.23-1.06-.59-1.42z"/>
+            </svg>
+            <span class="text-sm text-gray-600">Thân thiện môi trường</span>
+          </div>
+          <div class="flex items-center space-x-2">
+            <svg class="h-5 w-5 text-deep-blue" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            </svg>
+            <span class="text-sm text-gray-600">Bảo hành 2 năm</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Reviews Section -->
+  <div class="mt-16 border-t pt-16">
+    <h2 class="text-2xl font-bold text-forest mb-8">Đánh giá khách hàng</h2>
+    
+    <div class="grid md:grid-cols-3 gap-8 mb-12">
+      <!-- Review Summary -->
+      <div class="text-center">
+        <div class="text-4xl font-bold text-adventure-orange mb-2">4.8</div>
+        <div class="flex justify-center mb-2">
+          {% for i in (1..5) %}
+            <svg class="h-5 w-5 text-yellow-400" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+            </svg>
+          {% endfor %}
+        </div>
+        <div class="text-gray-600">Dựa trên 127 đánh giá</div>
+      </div>
+
+      <!-- Review Breakdown -->
+      <div class="md:col-span-2">
+        {% for i in (5..1) %}
+          <div class="flex items-center mb-2">
+            <span class="text-sm w-8">{{ i }}★</span>
+            <div class="flex-1 mx-4 bg-gray-200 rounded-full h-2">
+              <div class="bg-yellow-400 h-2 rounded-full" style="width: {% if i == 5 %}75%{% elsif i == 4 %}20%{% elsif i == 3 %}3%{% elsif i == 2 %}1%{% else %}1%{% endif %}"></div>
+            </div>
+            <span class="text-sm text-gray-600 w-8">
+              {% if i == 5 %}95{% elsif i == 4 %}25{% elsif i == 3 %}4{% elsif i == 2 %}2{% else %}1{% endif %}
+            </span>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Individual Reviews -->
+    <div class="space-y-6">
+      {% assign reviews = "Sarah Chen,David Miller,Maria Garcia" | split: "," %}
+      {% assign ratings = "5,5,4" | split: "," %}
+      {% assign review_texts = "Absolutely love this bottle! Keeps my coffee hot for hours during my morning hikes.,Perfect for camping trips. The insulation is incredible and it's really durable.,Great quality but wish it came in more color options. Overall very satisfied." | split: "," %}
+      
+      {% for review in reviews %}
+        <div class="border rounded-lg p-6">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h4 class="font-semibold text-forest">{{ review }}</h4>
+              <div class="flex items-center mt-1">
+                {% assign rating = ratings[forloop.index0] | plus: 0 %}
+                {% for i in (1..5) %}
+                  <svg class="h-4 w-4 {% if i <= rating %}text-yellow-400{% else %}text-gray-300{% endif %}" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                  </svg>
+                {% endfor %}
+              </div>
+            </div>
+            <span class="text-sm text-gray-500">2 ngày trước</span>
+          </div>
+          <p class="text-gray-600">{{ review_texts[forloop.index0] }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<script>
+  function changeQuantity(change) {
+    const input = document.getElementById('quantity-input');
+    const currentValue = parseInt(input.value);
+    const newValue = Math.max(1, currentValue + change);
+    input.value = newValue;
+  }
+
+  function buyNow() {
+    const form = document.getElementById('product-form');
+    const formData = new FormData(form);
+    
+    fetch('/cart/add.js', {
+      method: 'POST',
+      body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+      window.location.href = '/checkout';
+    })
+    .catch(error => {
+      console.error('Error:', error);
+    });
+  }
+
+  // Handle variant selection
+  document.addEventListener('DOMContentLoaded', function() {
+    const optionInputs = document.querySelectorAll('input[name^="option"]');
+    const variantSelect = document.getElementById('variant-select');
+    
+    function updateVariant() {
+      const selectedOptions = [];
+      optionInputs.forEach(input => {
+        if (input.checked) {
+          selectedOptions.push(input.value);
+        }
+      });
+      
+      // Find matching variant
+      for (let option of variantSelect.options) {
+        const variantTitle = option.text;
+        const matches = selectedOptions.every(selectedOption => 
+          variantTitle.includes(selectedOption)
+        );
+        
+        if (matches) {
+          variantSelect.value = option.value;
+          break;
+        }
+      }
+    }
+    
+    optionInputs.forEach(input => {
+      input.addEventListener('change', updateVariant);
+    });
+  });
+</script>

@@ -1,0 +1,138 @@
+{% comment %}
+  Collection Template - Product Listing Page
+{% endcomment %}
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <!-- Collection Header -->
+  <div class="text-center mb-12">
+    <h1 class="text-3xl md:text-4xl font-bold text-forest mb-4">
+      {{ collection.title }}
+    </h1>
+    {% if collection.description != blank %}
+      <p class="text-gray-600 text-lg max-w-3xl mx-auto">
+        {{ collection.description }}
+      </p>
+    {% endif %}
+  </div>
+
+  <!-- Filters and Sort -->
+  <div class="flex flex-col sm:flex-row justify-between items-center mb-8 space-y-4 sm:space-y-0">
+    <div class="flex items-center space-x-4">
+      <span class="text-gray-600">{{ collection.products_count }} sản phẩm</span>
+    </div>
+    
+    <div class="flex items-center space-x-4">
+      <label for="sort-by" class="text-gray-600">Sắp xếp:</label>
+      <select id="sort-by" onchange="window.location.href = this.value" class="border rounded-lg px-3 py-2 text-gray-700">
+        <option value="{{ collection.url }}?sort_by=manual">Nổi bật</option>
+        <option value="{{ collection.url }}?sort_by=best-selling" {% if collection.sort_by == 'best-selling' %}selected{% endif %}>Bán chạy nhất</option>
+        <option value="{{ collection.url }}?sort_by=title-ascending" {% if collection.sort_by == 'title-ascending' %}selected{% endif %}>A-Z</option>
+        <option value="{{ collection.url }}?sort_by=title-descending" {% if collection.sort_by == 'title-descending' %}selected{% endif %}>Z-A</option>
+        <option value="{{ collection.url }}?sort_by=price-ascending" {% if collection.sort_by == 'price-ascending' %}selected{% endif %}>Giá thấp đến cao</option>
+        <option value="{{ collection.url }}?sort_by=price-descending" {% if collection.sort_by == 'price-descending' %}selected{% endif %}>Giá cao đến thấp</option>
+        <option value="{{ collection.url }}?sort_by=created-descending" {% if collection.sort_by == 'created-descending' %}selected{% endif %}>Mới nhất</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Products Grid -->
+  {% if collection.products.size > 0 %}
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+      {% for product in collection.products %}
+        <div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 group">
+          <div class="relative overflow-hidden rounded-t-lg">
+            <a href="{{ product.url }}">
+              <img src="{{ product.featured_image | img_url: '400x400' }}" 
+                   alt="{{ product.title }}"
+                   class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300">
+            </a>
+            {% if product.available == false %}
+              <span class="absolute top-3 left-3 bg-red-500 text-white px-2 py-1 rounded-full text-xs font-semibold">
+                Hết hàng
+              </span>
+            {% elsif product.compare_at_price > product.price %}
+              <span class="absolute top-3 left-3 bg-orange-500 text-white px-2 py-1 rounded-full text-xs font-semibold">
+                Giảm giá
+              </span>
+            {% endif %}
+          </div>
+          
+          <div class="p-6">
+            <h3 class="text-xl font-semibold text-forest mb-2 group-hover:text-deep-blue transition-colors">
+              <a href="{{ product.url }}">{{ product.title }}</a>
+            </h3>
+            <p class="text-gray-600 mb-4 text-sm">
+              {{ product.description | strip_html | truncate: 100 }}
+            </p>
+            
+            <div class="flex items-center justify-between">
+              <div class="flex items-center space-x-2">
+                {% if product.compare_at_price > product.price %}
+                  <span class="text-lg text-gray-400 line-through">
+                    {{ product.compare_at_price | money }}
+                  </span>
+                {% endif %}
+                <span class="text-2xl font-bold text-adventure-orange">
+                  {{ product.price | money }}
+                </span>
+              </div>
+              
+              {% if product.available %}
+                <button onclick="addToCart('{{ product.variants.first.id }}', 1)" 
+                        class="bg-forest text-white px-4 py-2 rounded-full font-medium hover:bg-opacity-90 transition-colors">
+                  Thêm vào giỏ
+                </button>
+              {% else %}
+                <button disabled class="bg-gray-300 text-gray-500 px-4 py-2 rounded-full font-medium cursor-not-allowed">
+                  Hết hàng
+                </button>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <!-- Pagination -->
+    {% if paginate.pages > 1 %}
+      <div class="flex justify-center mt-12">
+        <nav class="flex items-center space-x-2">
+          {% if paginate.previous %}
+            <a href="{{ paginate.previous.url }}" class="px-3 py-2 text-gray-500 hover:text-forest">
+              ← Trước
+            </a>
+          {% endif %}
+          
+          {% for part in paginate.parts %}
+            {% if part.is_link %}
+              <a href="{{ part.url }}" class="px-3 py-2 text-gray-500 hover:text-forest">
+                {{ part.title }}
+              </a>
+            {% else %}
+              <span class="px-3 py-2 bg-forest text-white rounded">
+                {{ part.title }}
+              </span>
+            {% endif %}
+          {% endfor %}
+          
+          {% if paginate.next %}
+            <a href="{{ paginate.next.url }}" class="px-3 py-2 text-gray-500 hover:text-forest">
+              Sau →
+            </a>
+          {% endif %}
+        </nav>
+      </div>
+    {% endif %}
+  {% else %}
+    <div class="text-center py-16">
+      <svg class="h-16 w-16 mx-auto text-gray-300 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"/>
+      </svg>
+      <h2 class="text-2xl font-semibold text-gray-600 mb-2">Không có sản phẩm nào</h2>
+      <p class="text-gray-500 mb-6">Bộ sưu tập này hiện tại không có sản phẩm nào.</p>
+      <a href="{{ routes.root_url }}" class="inline-block bg-adventure-orange text-white px-6 py-3 rounded-full font-semibold hover:bg-adventure-orange transition-colors">
+        Về trang chủ
+      </a>
+    </div>
+  {% endif %}
+</div>

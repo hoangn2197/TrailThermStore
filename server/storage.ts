@@ -224,8 +224,9 @@ export class MemStorage implements IStorage {
   async addToCart(insertItem: InsertCartItem): Promise<CartItem> {
     const id = randomUUID();
     const item: CartItem = { 
-      ...insertItem, 
       id,
+      productId: insertItem.productId,
+      quantity: insertItem.quantity || 1,
       userId: insertItem.userId || null,
       createdAt: new Date() 
     };

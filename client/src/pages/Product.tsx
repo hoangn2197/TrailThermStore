@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Star, Shield, Truck, RefreshCw } from "lucide-react";
-import { useCart } from "@/lib/cart";
+import { useCart } from "@/lib/cart-simple";
 
 export default function ProductPage() {
   const { id } = useParams();

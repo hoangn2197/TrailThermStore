@@ -4,7 +4,7 @@ import { Mountain, ShoppingCart, Menu, X } from "lucide-react";
 import { Button } from "./ui/button";
 import { Badge } from "./ui/badge";
 import { Sheet, SheetContent, SheetTrigger } from "./ui/sheet";
-import { useCart } from "../lib/cart";
+import { useCart } from "../lib/cart-simple";
 
 export default function Header() {
   const [location] = useLocation();
